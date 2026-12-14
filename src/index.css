@@ -23,8 +23,15 @@
   color-scheme: dark;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  overflow-wrap: anywhere;
   background: var(--color-bg);
   color: var(--color-text);
 }

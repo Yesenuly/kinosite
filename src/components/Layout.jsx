@@ -8,8 +8,12 @@ import styles from './Layout.module.css'
 function Layout() {
   return (
     <div className={styles.layout}>
+      <a className={styles.skip} href="#main-content">
+        Перейти к содержимому
+      </a>
       <Header />
-      <main className={styles.main}>
+      {/* tabIndex нужен, чтобы ссылка выше переносила сюда фокус */}
+      <main className={styles.main} id="main-content" tabIndex={-1}>
         {/* Suspense внутри main: шапка и подвал не пропадают при загрузке */}
         <Suspense fallback={<Loader />}>
           <Outlet />

@@ -2,11 +2,13 @@ import { useState } from 'react'
 import FormField from '../components/FormField.jsx'
 import { validateFeedback } from '../utils/validateFeedback.js'
 import styles from './FeedbackPage.module.css'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 const EMPTY_FORM = { name: '', email: '', rating: '', text: '' }
 const RATINGS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 function FeedbackPage() {
+  useDocumentTitle('Обратная связь')
   const [values, setValues] = useState(EMPTY_FORM)
   const [touched, setTouched] = useState({})
   const [isSent, setIsSent] = useState(false)

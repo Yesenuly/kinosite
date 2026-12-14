@@ -6,6 +6,7 @@ import ErrorMessage from '../components/ErrorMessage.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import Loader from '../components/Loader.jsx'
 import TrailerButton from '../components/TrailerButton.jsx'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 import useFavorites from '../hooks/useFavorites.js'
 import useFetch from '../hooks/useFetch.js'
 import {
@@ -70,10 +71,12 @@ function MovieDetailsPage() {
     [id],
   )
   const { data, loading, error, refetch } = useFetch(fetchMovie)
+  const notFound = error?.status === 404
+  useDocumentTitle(data?.title ?? (notFound ? 'Фильм не найден' : 'О фильме'))
 
   function renderContent() {
     if (loading) return <Loader />
-    if (error?.status === 404) {
+    if (notFound) {
       return (
         <EmptyState message="Такого фильма нет. Возможно, ссылка неверная.">
           <Link to="/movies">Перейти к списку фильмов</Link>
@@ -92,7 +95,7 @@ function MovieDetailsPage() {
         ← Назад
       </button>
       {/* пока фильма нет, у страницы всё равно должен быть заголовок */}
-      {!data && <h1>{error?.status === 404 ? 'Фильм не найден' : 'О фильме'}</h1>}
+      {!data && <h1>{notFound ? 'Фильм не найден' : 'О фильме'}</h1>}
       {renderContent()}
     </>
   )

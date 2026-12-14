@@ -11,8 +11,10 @@ import useDebounce from '../hooks/useDebounce.js'
 import useFetch from '../hooks/useFetch.js'
 import { sortMovies } from '../utils/sortMovies.js'
 import styles from './MoviesPage.module.css'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
 
 function MoviesPage() {
+  useDocumentTitle('Фильмы')
   const [query, setQuery] = useState('')
   const [genreId, setGenreId] = useState('')
   const [sortBy, setSortBy] = useState('')
