@@ -4,7 +4,12 @@ import { formatRating, getPosterUrl, getYear } from '../utils/movie.js'
 import FavoriteButton from './FavoriteButton.jsx'
 import styles from './MovieCard.module.css'
 
-function MovieCard({ movie, isFavorite, onToggleFavorite }) {
+function MovieCard({
+  movie,
+  isFavorite,
+  onToggleFavorite,
+  headingLevel: Heading = 'h2',
+}) {
   const posterUrl = getPosterUrl(movie.poster_path)
 
   const handleToggle = useCallback(
@@ -30,11 +35,11 @@ function MovieCard({ movie, isFavorite, onToggleFavorite }) {
           Нет постера
         </div>
       )}
-      <h2 className={styles.title}>
+      <Heading className={styles.title}>
         <Link className={styles.link} to={`/movies/${movie.id}`}>
           {movie.title}
         </Link>
-      </h2>
+      </Heading>
       <p className={styles.meta}>
         <span>{getYear(movie.release_date)}</span>
         <span>Рейтинг: {formatRating(movie.vote_average)}</span>

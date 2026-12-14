@@ -1,0 +1,44 @@
+.hero {
+  padding: 2rem 1rem;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0.75rem auto 1.5rem;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  color: var(--color-bg);
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--color-accent);
+  border-radius: 8px;
+}
+
+.cta:hover {
+  text-decoration: underline;
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 3.5rem 2rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+}

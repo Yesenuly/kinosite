@@ -38,6 +38,10 @@ export function getPopularMovies(page = 1, options) {
   return request('/movie/popular', { page }, options)
 }
 
+export function getTrendingMovies(options) {
+  return request('/trending/movie/week', {}, options)
+}
+
 export function searchMovies(query, options) {
   return request('/search/movie', { query }, options)
 }

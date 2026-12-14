@@ -2,7 +2,7 @@ import useFavorites from '../hooks/useFavorites.js'
 import MovieCard from './MovieCard.jsx'
 import styles from './MovieList.module.css'
 
-function MovieList({ movies }) {
+function MovieList({ movies, headingLevel }) {
   const { isFavorite, toggle } = useFavorites()
 
   return (
@@ -13,6 +13,7 @@ function MovieList({ movies }) {
             movie={movie}
             isFavorite={isFavorite(movie.id)}
             onToggleFavorite={toggle}
+            headingLevel={headingLevel}
           />
         </li>
       ))}
