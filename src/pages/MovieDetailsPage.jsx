@@ -5,6 +5,7 @@ import EmptyState from '../components/EmptyState.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import Loader from '../components/Loader.jsx'
+import TrailerButton from '../components/TrailerButton.jsx'
 import useFavorites from '../hooks/useFavorites.js'
 import useFetch from '../hooks/useFetch.js'
 import {
@@ -43,6 +44,7 @@ function MovieDetails({ movie }) {
           isFavorite={isFavorite(movie.id)}
           onClick={() => toggle(movie)}
         />
+        <TrailerButton movieId={movie.id} title={movie.title} />
         <p>{movie.overview || 'Описание отсутствует.'}</p>
         <dl className={styles.facts}>
           <dt>Жанры</dt>

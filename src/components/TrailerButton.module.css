@@ -1,0 +1,15 @@
+.button {
+  padding: 0.5rem 1rem;
+  margin-left: 0.75rem;
+  font: inherit;
+  vertical-align: top;
+  height: 2.5rem;
+  cursor: pointer;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}

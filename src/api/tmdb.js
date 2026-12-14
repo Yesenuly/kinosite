@@ -1,3 +1,5 @@
+import { findTrailer } from '../utils/movie.js'
+
 const BASE_URL = 'https://api.themoviedb.org/3'
 const LANGUAGE = 'ru-RU'
 
@@ -8,9 +10,9 @@ async function request(path, params = {}, { signal } = {}) {
   }
 
   const query = new URLSearchParams({
+    language: LANGUAGE,
     ...params,
     api_key: apiKey,
-    language: LANGUAGE,
   })
   let response
   try {
@@ -48,6 +50,17 @@ export function getGenres(options) {
   return request('/genre/movie/list', {}, options)
 }
 
-export function getMovieVideos(id, options) {
-  return request(`/movie/${encodeURIComponent(id)}/videos`, {}, options)
+export function getMovieVideos(id, { language = LANGUAGE, signal } = {}) {
+  const path = `/movie/${encodeURIComponent(id)}/videos`
+  return request(path, { language }, { signal })
+}
+
+// сначала ищем трейлер на русском, если его нет - на английском
+export async function getMovieTrailer(id, { signal } = {}) {
+  for (const language of [LANGUAGE, 'en-US']) {
+    const { results } = await getMovieVideos(id, { language, signal })
+    const trailer = findTrailer(results)
+    if (trailer) return trailer
+  }
+  return null
 }
