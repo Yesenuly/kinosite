@@ -46,10 +46,19 @@
   outline: none;
 }
 
-.card:focus-within {
+/* рамка вокруг всей карточки, когда в фокусе ссылка */
+.card:has(.link:focus-visible) {
   outline: 3px solid;
   outline-offset: 4px;
   border-radius: 8px;
+}
+
+/* кнопка лежит поверх растянутой ссылки, иначе по ней нельзя кликнуть */
+.favorite {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
 }
 
 .meta {

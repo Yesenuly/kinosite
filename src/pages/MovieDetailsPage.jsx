@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getMovieDetails } from '../api/tmdb.js'
 import EmptyState from '../components/EmptyState.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import FavoriteButton from '../components/FavoriteButton.jsx'
 import Loader from '../components/Loader.jsx'
+import useFavorites from '../hooks/useFavorites.js'
 import useFetch from '../hooks/useFetch.js'
 import {
   formatRating,
@@ -14,6 +16,7 @@ import {
 import styles from './MovieDetailsPage.module.css'
 
 function MovieDetails({ movie }) {
+  const { isFavorite, toggle } = useFavorites()
   const posterUrl = getPosterUrl(movie.poster_path)
   const genres = movie.genres?.map((genre) => genre.name).join(', ')
 
@@ -36,6 +39,10 @@ function MovieDetails({ movie }) {
       )}
       <div className={styles.info}>
         <h1 className={styles.title}>{movie.title}</h1>
+        <FavoriteButton
+          isFavorite={isFavorite(movie.id)}
+          onClick={() => toggle(movie)}
+        />
         <p>{movie.overview || 'Описание отсутствует.'}</p>
         <dl className={styles.facts}>
           <dt>Жанры</dt>

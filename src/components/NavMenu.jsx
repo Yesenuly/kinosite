@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import useFavorites from '../hooks/useFavorites.js'
 import styles from './NavMenu.module.css'
 
 const links = [
@@ -13,6 +14,8 @@ function getLinkClass({ isActive }) {
 }
 
 function NavMenu() {
+  const { favorites } = useFavorites()
+
   return (
     <nav aria-label="Основное меню">
       <ul className={styles.list}>
@@ -20,6 +23,9 @@ function NavMenu() {
           <li key={to}>
             <NavLink to={to} end={to === '/'} className={getLinkClass}>
               {label}
+              {to === '/favorites' && favorites.length > 0 && (
+                <span> ({favorites.length})</span>
+              )}
             </NavLink>
           </li>
         ))}

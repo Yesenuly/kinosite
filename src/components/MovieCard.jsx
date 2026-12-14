@@ -1,9 +1,16 @@
+import { memo, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { formatRating, getPosterUrl, getYear } from '../utils/movie.js'
+import FavoriteButton from './FavoriteButton.jsx'
 import styles from './MovieCard.module.css'
 
-function MovieCard({ movie }) {
+function MovieCard({ movie, isFavorite, onToggleFavorite }) {
   const posterUrl = getPosterUrl(movie.poster_path)
+
+  const handleToggle = useCallback(
+    () => onToggleFavorite(movie),
+    [onToggleFavorite, movie],
+  )
 
   return (
     <article className={styles.card}>
@@ -32,8 +39,14 @@ function MovieCard({ movie }) {
         <span>{getYear(movie.release_date)}</span>
         <span>Рейтинг: {formatRating(movie.vote_average)}</span>
       </p>
+      <FavoriteButton
+        className={styles.favorite}
+        isFavorite={isFavorite}
+        onClick={handleToggle}
+      />
     </article>
   )
 }
 
-export default MovieCard
+// memo: при изменении избранного перерисовывается только затронутая карточка
+export default memo(MovieCard)
