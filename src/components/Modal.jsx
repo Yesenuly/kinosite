@@ -56,11 +56,7 @@ function Modal({ onClose, children }) {
   // портал в body: окно оказывается вне #root и не попадает под inert
   return createPortal(
     <ModalContext.Provider value={{ titleId, onClose }}>
-      <div
-        className={styles.backdrop}
-        data-testid="modal-backdrop"
-        onClick={handleBackdropClick}
-      >
+      <div className={styles.backdrop} onClick={handleBackdropClick}>
         <div
           className={styles.dialog}
           role="dialog"
