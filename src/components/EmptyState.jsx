@@ -1,7 +1,12 @@
 import styles from './EmptyState.module.css'
 
-function EmptyState({ message }) {
-  return <p className={styles.empty}>{message}</p>
+function EmptyState({ message, children }) {
+  return (
+    <div className={styles.empty}>
+      <p>{message}</p>
+      {children}
+    </div>
+  )
 }
 
 export default EmptyState

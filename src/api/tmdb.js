@@ -24,7 +24,9 @@ async function request(path, params = {}, { signal } = {}) {
 
   // fetch не считает статусы 4xx и 5xx ошибкой, поэтому проверяем сами
   if (!response.ok) {
-    throw new Error(`Ошибка TMDB: ${response.status}`)
+    const error = new Error(`Ошибка TMDB: ${response.status}`)
+    error.status = response.status
+    throw error
   }
 
   return response.json()
