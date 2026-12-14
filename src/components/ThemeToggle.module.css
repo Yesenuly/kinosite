@@ -1,0 +1,7 @@
+.button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import NavMenu from './NavMenu.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import styles from './Header.module.css'
 
 function Header() {
@@ -9,6 +10,7 @@ function Header() {
         Киносайт
       </Link>
       <NavMenu />
+      <ThemeToggle />
     </header>
   )
 }

@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border: 1px solid;
+  border: 1px solid var(--color-border);
 }
 
 .title {
@@ -48,7 +48,7 @@
 
 /* рамка вокруг всей карточки, когда в фокусе ссылка */
 .card:has(.link:focus-visible) {
-  outline: 3px solid;
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: 8px;
 }
