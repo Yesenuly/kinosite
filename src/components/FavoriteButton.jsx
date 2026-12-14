@@ -5,7 +5,8 @@ function FavoriteButton({ isFavorite, onClick, className = '' }) {
     <button
       className={`${styles.button} ${className}`}
       type="button"
-      aria-label={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+      aria-label="В избранное"
+      title={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
       aria-pressed={isFavorite}
       onClick={onClick}
     >
