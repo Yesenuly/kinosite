@@ -12,7 +12,15 @@ async function request(path, params = {}, { signal } = {}) {
     api_key: apiKey,
     language: LANGUAGE,
   })
-  const response = await fetch(`${BASE_URL}${path}?${query}`, { signal })
+  let response
+  try {
+    response = await fetch(`${BASE_URL}${path}?${query}`, { signal })
+  } catch (error) {
+    if (error.name === 'AbortError') throw error
+    throw new Error('Не удалось связаться с TMDB. Проверьте подключение.', {
+      cause: error,
+    })
+  }
 
   // fetch не считает статусы 4xx и 5xx ошибкой, поэтому проверяем сами
   if (!response.ok) {
