@@ -7,7 +7,5 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
-    // тестов пока нет, без этого npm test завершался бы с ошибкой
-    passWithNoTests: true,
   },
 })
