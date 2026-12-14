@@ -8,3 +8,12 @@
   padding: 0.5rem 0.75rem;
   font: inherit;
 }
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
